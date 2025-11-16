@@ -1,0 +1,110 @@
+/* Font fallback */
+:root{
+  --bg:#06061a;
+  --panel: rgba(255,255,255,0.04);
+  --glass: rgba(255,255,255,0.03);
+  --accent:#00e5ff;
+  --accent2:#8a00ff;
+  --muted:#9aa3b2;
+}
+
+/* Global */
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background:linear-gradient(180deg,#05050a 0%, #0b0b16 100%);
+  color:#eaf2ff;
+  min-height:100vh;
+}
+
+/* App layout */
+.app-root{display:flex;min-height:100vh}
+.sidenav{
+  width:220px;
+  background:linear-gradient(180deg, rgba(8,8,16,0.8), rgba(6,6,16,0.6));
+  padding:28px;
+  border-right:1px solid rgba(255,255,255,0.03);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+.brand{display:flex;flex-direction:column;gap:6px;}
+.logo{font-weight:800;color:var(--accent);font-size:22px}
+.brand-text{font-size:13px;color:var(--muted)}
+.nav-links{margin-top:28px;display:flex;flex-direction:column;gap:12px}
+.nav-link{
+  color:#dbefff;
+  padding:10px 12px;
+  border-radius:8px;
+  text-decoration:none;
+  transition:all .18s ease;
+}
+.nav-link:hover{background:rgba(0,0,0,0.25);transform:translateX(6px);box-shadow:0 8px 30px rgba(0,0,0,0.4)}
+.sidenav-footer{margin-top:24px}
+.logout{background:#ff4d67;border:none;color:white;padding:8px 12px;border-radius:8px;cursor:pointer}
+
+/* Main content */
+.main-content{flex:1;padding:28px;overflow:auto}
+
+/* Pages */
+.page-title{font-size:28px;margin:8px 0 18px 0;color:linear-gradient(90deg,var(--accent),var(--accent2))}
+.page-pane{max-width:1100px;margin:0 auto}
+
+/* cards grid */
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px}
+
+/* glass card */
+.card{
+  border-radius:14px;padding:16px;background:var(--glass);box-shadow:0 8px 30px rgba(0,0,0,0.5);
+  border:1px solid rgba(255,255,255,0.03);
+}
+.glass{backdrop-filter:blur(8px);background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+
+/* neon animation */
+.neon-animate{
+  position:relative;
+  overflow:hidden;
+  transition:transform .22s ease, box-shadow .22s ease;
+}
+.neon-animate:hover{transform:translateY(-6px);box-shadow:0 20px 60px rgba(0,0,0,0.6)}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.card-title{font-size:18px;color:var(--accent);font-weight:700}
+.card-sub{font-size:12px;color:var(--muted)}
+
+.card-body{margin-top:6px}
+.small{font-size:13px;color:#e6f7ff}
+.card-actions{display:flex;gap:10px;margin-top:14px}
+
+/* buttons */
+.btn-edit, .btn-delete, .btn-primary, .btn-cancel {
+  padding:8px 12px;border-radius:8px;border:none;cursor:pointer;font-weight:600;
+}
+.btn-edit{background:linear-gradient(90deg,var(--accent),#5ee0ff);color:#00212a}
+.btn-delete{background:linear-gradient(90deg,#ff5d7a,#ff3b5a);color:white}
+.btn-primary{background:linear-gradient(90deg,#7b61ff,#00e5ff); color:#001219}
+.btn-cancel{background:rgba(255,255,255,0.06);color:var(--muted)}
+
+/* form */
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:18px}
+.form-grid .input{grid-column:span 2}
+.input{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.form-actions{grid-column:span 2;display:flex;gap:12px;justify-content:flex-end}
+
+/* login */
+.login-page{display:flex;align-items:center;justify-content:center;height:100vh}
+.login-card{width:380px;padding:28px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter:blur(8px);text-align:center}
+.neon{color:var(--accent);text-shadow:0 4px 32px rgba(0,229,255,0.08)}
+
+/* other */
+.loader{padding:30px;text-align:center}
+.muted{color:var(--muted)}
+.quick-links{display:flex;gap:12px;flex-wrap:wrap}
+.quick-btn{padding:8px 14px;border-radius:10px;background:linear-gradient(90deg,#7b61ff,#00e5ff);color:#001219;text-decoration:none}
+
+/* responsive */
+@media (max-width:900px){
+  .sidenav{display:none}
+  .main-content{padding:18px}
+  .form-grid{grid-template-columns:1fr}
+}
